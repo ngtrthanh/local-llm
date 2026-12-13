@@ -1,0 +1,45 @@
+# Example only. Replace placeholders in a private copy; no secrets or real addresses in Git.
+gateway:
+  listen_host: "127.0.0.1"
+  port: 8090
+  api_key_env: GATEWAY_API_KEY
+  database: data/gateway.db
+nodes:
+  mac:
+    engine: omlx
+    base_url: "http://mac-node.example.invalid:8080/v1"
+    api_key_env: OMLX_API_KEY
+    concurrency: 1
+    models:
+      light: REPLACE_WITH_DISCOVERED_MODEL_ID
+      medium: REPLACE_WITH_DISCOVERED_MODEL_ID
+  pc:
+    engine: strata
+    base_url: "http://pc-node.example.invalid:8080/v1"
+    api_key_env: STRATA_API_KEY
+    concurrency: 1
+    models:
+      heavy: REPLACE_WITH_DISCOVERED_MODEL_ID
+deployment:
+  lan_subnets: []
+  context_tokens: 8192
+  windows_data_dir: 'C:\AI\Strata'
+  ubuntu_data_dir: /srv/ai/strata
+  mac_model_dir: ~/models
+  gateway_host: REPLACE_WITH_PRIVATE_PROXMOX_GUEST
+frontier:
+  claude: {mode: approved_agent_handoff, enabled: false}
+  chatgpt: {mode: approved_agent_handoff, enabled: false}
+  gemini: {mode: approved_agent_handoff, enabled: false}
+routing:
+  extraction: mac/light
+  classification: mac/light
+  summarization: mac/medium
+  reasoning: pc/heavy
+policy:
+  external_transfer_approval: required
+  cloud_fallback: false
+  log_raw_prompts: false
+  log_raw_responses: false
+  learning_capture: opt_in_verified_only
+  request_timeout_seconds: 300
