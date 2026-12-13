@@ -19,6 +19,7 @@ Model names, availability, runtime flags and Pascal compatibility require upstre
 ## Documents
 - [Architecture and rollout](docs/architecture.md)
 - [Deployment and acceptance](docs/deployment.md)
+- [Homelab inventory and rollout](docs/homelab.md)
 - [Investment analysis](docs/economics.md)
 - [Learning engine](docs/learning.md)
 - [Example shared configuration](config.example.yaml)
